@@ -1,0 +1,103 @@
+{
+  "title": "Y Combinator Startups, Hiring & Contact Enricher Input",
+  "description": "Filter 6,400+ Y Combinator companies by batch, industry, tags, hiring status, and team size, with optional live website contact & ATS enrichment.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "batches": {
+      "title": "YC batches (optional)",
+      "type": "array",
+      "description": "Filter by short codes (W26, S25, F26, W27) or full batch names (Winter 2026, Fall 2026). Leave empty for all batches.",
+      "editor": "stringList",
+      "default": ["F26", "W26"],
+      "prefill": ["F26", "W26"]
+    },
+    "industries": {
+      "title": "Industries (optional)",
+      "type": "array",
+      "description": "Filter by industry or subindustry substring (e.g. 'B2B', 'Fintech', 'Healthcare', 'Education').",
+      "editor": "stringList",
+      "default": []
+    },
+    "tags": {
+      "title": "Tags (optional)",
+      "type": "array",
+      "description": "Filter by YC tags (e.g. 'AI', 'SaaS', 'Developer Tools', 'Open Source').",
+      "editor": "stringList",
+      "default": []
+    },
+    "status": {
+      "title": "Company status",
+      "type": "string",
+      "description": "Filter by YC company status.",
+      "enum": ["Active", "all", "Public", "Acquired", "Inactive"],
+      "default": "Active"
+    },
+    "hiringOnly": {
+      "title": "Hiring companies only",
+      "type": "boolean",
+      "description": "Only return YC companies actively marked as hiring.",
+      "default": false
+    },
+    "topCompaniesOnly": {
+      "title": "YC Top Companies only",
+      "type": "boolean",
+      "description": "Only return YC Top Companies.",
+      "default": false
+    },
+    "keywordFilter": {
+      "title": "Keyword filter",
+      "type": "string",
+      "description": "Case-insensitive substring matched against company name, one-liner, description, industry, and tags.",
+      "editor": "textfield"
+    },
+    "locationFilter": {
+      "title": "Location / region filter",
+      "type": "string",
+      "description": "Case-insensitive substring matched against locations and regions (e.g. 'San Francisco', 'New York', 'India', 'Europe').",
+      "editor": "textfield"
+    },
+    "minTeamSize": {
+      "title": "Minimum team size",
+      "type": "integer",
+      "description": "Optional minimum employee count.",
+      "minimum": 0
+    },
+    "maxTeamSize": {
+      "title": "Maximum team size",
+      "type": "integer",
+      "description": "Optional maximum employee count.",
+      "minimum": 1
+    },
+    "maxCompanies": {
+      "title": "Max companies to extract",
+      "type": "integer",
+      "description": "Maximum number of matched YC companies (sorted newest first) to extract.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "enrichWebsites": {
+      "title": "Enrich company websites (emails, socials, ATS)",
+      "type": "boolean",
+      "description": "Visit each matched company's homepage to extract contact emails, LinkedIn/X/GitHub links, careers URL, and detected ATS (Greenhouse/Lever/Ashby).",
+      "default": true
+    },
+    "maxConcurrency": {
+      "title": "Max concurrent website enrichments",
+      "type": "integer",
+      "description": "Maximum number of company websites fetched in parallel.",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "requestTimeoutMs": {
+      "title": "Request timeout (ms)",
+      "type": "integer",
+      "description": "Timeout per website fetch in milliseconds.",
+      "default": 8000,
+      "minimum": 2000,
+      "maximum": 30000
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "yc-startups-intel",
+  "title": "Y Combinator Startups, Hiring & Contact Enricher",
+  "description": "Fast, browserless Y Combinator company directory & B2B lead enricher: filter 6,400+ YC startups by batch (W26, F26, S25), industry, AI/SaaS tags, hiring status, and team size, with optional live website email, social & ATS enrichment.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "yc-startups-intel",
+  "version": "1.0.0",
+  "description": "Y Combinator Startups, Hiring & Contact Enricher Apify Actor (Pay-Per-Event + MCP-ready)",
+  "type": "module",
+  "main": "dist/main.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "start:dev": "npm run build && node dist/main.js",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/tests/*.test.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

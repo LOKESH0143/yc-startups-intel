@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Y Combinator Startups, Hiring & Contact Enricher Output",
+  "description": "Filtered and enriched Y Combinator startup records stored in the default dataset.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "YC Startups Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

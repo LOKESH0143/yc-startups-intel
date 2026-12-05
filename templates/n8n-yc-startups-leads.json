@@ -1,0 +1,153 @@
+{
+  "name": "New YC Batch Hiring & Contact Leads (Apify yc-startups-intel)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "f6a7b8c9-6001-4a00-8001-000000000001",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [180, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/lokesh_chikkula~yc-startups-intel/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "120"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"batches\": [\"F26\", \"W26\"],\n  \"tags\": [\"AI\", \"B2B\"],\n  \"status\": \"Active\",\n  \"hiringOnly\": true,\n  \"maxCompanies\": 50,\n  \"enrichWebsites\": true\n}",
+        "options": {}
+      },
+      "id": "f6a7b8c9-6001-4a00-8001-000000000002",
+      "name": "Fetch Enriched YC Startups (yc-startups-intel)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 300],
+      "notesInFlow": true,
+      "notes": "Set HTTP Header Auth credential: Authorization = Bearer <YOUR_APIFY_TOKEN>"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-yc-email-or-ats",
+              "leftValue": "={{ Boolean($json.primaryEmail) || Boolean($json.detectedAts) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f6a7b8c9-6001-4a00-8001-000000000003",
+      "name": "Filter Startups with Email or ATS Board",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "YCLeads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "slug": "={{ $json.slug }}",
+            "name": "={{ $json.name }}",
+            "batchCode": "={{ $json.batchCode || '' }}",
+            "industry": "={{ $json.industry || '' }}",
+            "oneLiner": "={{ $json.oneLiner || '' }}",
+            "teamSize": "={{ $json.teamSize ?? '' }}",
+            "primaryEmail": "={{ $json.primaryEmail || '' }}",
+            "detectedAts": "={{ $json.detectedAts || '' }}",
+            "careersUrl": "={{ $json.careersUrl || '' }}",
+            "website": "={{ $json.website || '' }}"
+          },
+          "matchingColumns": ["slug"]
+        },
+        "options": {}
+      },
+      "id": "f6a7b8c9-6001-4a00-8001-000000000004",
+      "name": "Save YC Leads to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [980, 300]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Fetch Enriched YC Startups (yc-startups-intel)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Enriched YC Startups (yc-startups-intel)": {
+      "main": [
+        [
+          {
+            "node": "Filter Startups with Email or ATS Board",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Startups with Email or ATS Board": {
+      "main": [
+        [
+          {
+            "node": "Save YC Leads to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "versionId": "1.0.0",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

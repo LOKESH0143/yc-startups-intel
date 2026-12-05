@@ -1,0 +1,72 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "recordType": { "type": "string", "enum": ["yc_company"], "title": "Record Type" },
+      "ycId": { "type": "integer", "title": "YC ID" },
+      "name": { "type": "string", "title": "Company Name" },
+      "slug": { "type": "string", "title": "Slug" },
+      "ycProfileUrl": { "type": "string", "title": "YC Profile URL" },
+      "batch": { "type": ["string", "null"], "title": "Batch" },
+      "batchCode": { "type": ["string", "null"], "title": "Batch Code" },
+      "status": { "type": ["string", "null"], "title": "Status" },
+      "stage": { "type": ["string", "null"], "title": "Stage" },
+      "oneLiner": { "type": ["string", "null"], "title": "One-Liner" },
+      "description": { "type": ["string", "null"], "title": "Description" },
+      "website": { "type": ["string", "null"], "title": "Website" },
+      "logoUrl": { "type": ["string", "null"], "title": "Logo URL" },
+      "industry": { "type": ["string", "null"], "title": "Industry" },
+      "subindustry": { "type": ["string", "null"], "title": "Subindustry" },
+      "tags": { "type": "array", "items": { "type": "string" }, "title": "Tags" },
+      "location": { "type": ["string", "null"], "title": "Location" },
+      "regions": { "type": "array", "items": { "type": "string" }, "title": "Regions" },
+      "teamSize": { "type": ["integer", "null"], "title": "Team Size" },
+      "isHiring": { "type": "boolean", "title": "Is Hiring" },
+      "topCompany": { "type": "boolean", "title": "Top Company" },
+      "nonprofit": { "type": "boolean", "title": "Nonprofit" },
+      "launchedAt": { "type": ["string", "null"], "title": "Launched At" },
+      "websiteStatus": { "type": "string", "title": "Website Status" },
+      "primaryEmail": { "type": ["string", "null"], "title": "Primary Email" },
+      "contactEmails": { "type": "array", "items": { "type": "string" }, "title": "Contact Emails" },
+      "socialLinks": { "type": "object", "title": "Social Links" },
+      "careersUrl": { "type": ["string", "null"], "title": "Careers URL" },
+      "detectedAts": { "type": ["string", "null"], "title": "Detected ATS" },
+      "scrapedAt": { "type": "string", "title": "Scraped At" }
+    },
+    "required": ["recordType", "ycId", "name", "slug"]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "name",
+          "batchCode",
+          "industry",
+          "oneLiner",
+          "teamSize",
+          "isHiring",
+          "primaryEmail",
+          "detectedAts",
+          "website"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "name": { "label": "Company", "format": "text" },
+          "batchCode": { "label": "Batch", "format": "text" },
+          "industry": { "label": "Industry", "format": "text" },
+          "oneLiner": { "label": "One-Liner", "format": "text" },
+          "teamSize": { "label": "Team", "format": "number" },
+          "isHiring": { "label": "Hiring", "format": "boolean" },
+          "primaryEmail": { "label": "Email", "format": "text" },
+          "detectedAts": { "label": "ATS", "format": "text" },
+          "website": { "label": "Website", "format": "link" }
+        }
+      }
+    }
+  }
+}
